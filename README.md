@@ -13,9 +13,9 @@ Built on top of [better-jellyfin-ui](https://github.com/tromoSM/better-jellyfin-
 Dashboard → **General** → **Custom CSS code**, paste:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/YOUR-USER/johnons-streaming@main/theme.css");
-@import url("https://cdn.jsdelivr.net/gh/YOUR-USER/johnons-streaming@main/options/Floating-header.css");
-@import url("https://cdn.jsdelivr.net/gh/YOUR-USER/johnons-streaming@main/options/Scale-up-animation-on-hover-card.css");
+@import url("https://cdn.jsdelivr.net/gh/FrostsDev2/johnons-streaming@main/theme.css");
+@import url("https://cdn.jsdelivr.net/gh/FrostsDev2/johnons-streaming@main/options/Floating-header.css");
+@import url("https://cdn.jsdelivr.net/gh/FrostsDev2/johnons-streaming@main/options/Scale-up-animation-on-hover-card.css");
 ```
 
 Save, then hard-refresh (Ctrl/Cmd+Shift+R). Replace `YOUR-USER` with your GitHub username.
