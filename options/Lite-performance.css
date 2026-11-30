@@ -1,0 +1,6 @@
+/* Johnon's Streaming — for weak TVs, old phones and Raspberry Pi clients. Import AFTER theme.css. */
+*, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.backdropImage { animation: none !important; transform: none !important; }
+.verticalSection, .itemsContainer.scrollSlider .card { animation: none !important; }
+.itemsContainer.scrollSlider:has(.card:hover) .card:not(:hover) { filter: none !important; }
+.card:hover .cardImageContainer { filter: none !important; }

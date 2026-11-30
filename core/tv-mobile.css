@@ -1,0 +1,137 @@
+/*
+  Johnon's Streaming — core/tv-mobile.css
+  Mobile, tablet, desktop-wide and TV (10-foot UI) tuning.
+  The mobile backdrop mask and TV focus pattern are adapted from
+  AumGupta/abyss-jellyfin (MIT, © Om Gupta) — see NOTICE.
+*/
+
+/* ==========================================================================
+   MOBILE (phones + small tablets)
+   ========================================================================== */
+.layout-mobile .skinHeader { padding-top: env(safe-area-inset-top, 0); }
+.layout-mobile .sectionTitle { font-size: 1.05rem !important; }
+
+/* 44px+ touch targets */
+.layout-mobile .paper-icon-button-light,
+.layout-mobile .headerButton { min-width: 44px; min-height: 44px; }
+
+/* swipeable rows with snap */
+.layout-mobile .itemsContainer.scrollSlider {
+  scroll-snap-type: x proximity;
+  padding-block: .4rem 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+.layout-mobile .itemsContainer.scrollSlider .card { scroll-snap-align: start; }
+
+/* press feedback instead of hover (there is no hover on a phone) */
+.layout-mobile .card:active { transform: scale(.95); transition: transform .12s var(--jfx-ease-snap); }
+.layout-mobile .raised:active, .layout-mobile .btnPlay:active { transform: scale(.96); }
+
+/* hero: backdrop fades into the page (mask adapted from abyss-jellyfin) */
+.layout-mobile .itemBackdrop {
+  position: relative;
+  background-size: cover;
+  background-position: center 20%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  min-height: 56vw;
+}
+.layout-mobile #itemDetailPage .parentName,
+.layout-mobile #itemDetailPage .parentNameLast,
+.layout-mobile #itemDetailPage .itemName.subtitle { text-align: left; justify-content: flex-start; }
+.layout-mobile #itemDetailPage .itemName.infoText,
+.layout-mobile #itemDetailPage h1 { font-size: clamp(2rem, 10vw, 3rem) !important; }
+.layout-mobile #itemDetailPage .mainDetailButtons { justify-content: flex-start; }
+
+/* full-width Play button like the Netflix app */
+.layout-mobile #itemDetailPage .btnPlay,
+.layout-mobile #itemDetailPage .btnResume { flex: 1 1 100%; justify-content: center; margin-bottom: .6rem; }
+
+/* tabs scroll sideways instead of wrapping */
+.layout-mobile .emby-tabs-slider { overflow-x: auto; scrollbar-width: none; }
+.layout-mobile .emby-tabs-slider::-webkit-scrollbar { display: none; }
+
+/* tighter dialogs → bottom sheets */
+.layout-mobile .dialog, .layout-mobile .actionSheetContent {
+  border-radius: 18px 18px 0 0 !important;
+  animation: jfx-sheet-up .4s var(--jfx-ease) both;
+}
+@keyframes jfx-sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (max-width: 600px) {
+  .cardText { font-size: .78rem; }
+  .manualLoginForm { padding: 1.6rem 1.2rem; }
+}
+
+/* ==========================================================================
+   WIDE DESKTOP / ULTRAWIDE
+   ========================================================================== */
+@media (min-width: 1600px) {
+  .sectionTitle { font-size: 1.6rem !important; }
+  .detailPagePrimaryContainer { padding-inline: 3%; }
+}
+@media (min-width: 2200px) { html { font-size: 112%; } }
+
+/* ==========================================================================
+   TV / 10-FOOT UI — big type, huge focus, no hover reliance
+   ========================================================================== */
+html.layout-tv, .layout-tv { font-size: 118%; }
+
+.layout-tv .cardText { font-size: 1rem; }
+.layout-tv .sectionTitle { font-size: 1.8rem !important; padding-bottom: .4rem; }
+.layout-tv .itemsContainer.scrollSlider { padding-block: 1.6rem 2.2rem; }
+
+/* a bright, unmistakable ring on whatever the remote is pointing at */
+.layout-tv .card:focus,
+.layout-tv .card:focus-within { z-index: 30; }
+.layout-tv .card:focus .cardBox,
+.layout-tv .card:focus-within .cardBox {
+  transform: scale(1.16);
+  transition: transform .35s var(--jfx-ease);
+}
+.layout-tv .card:focus .cardScalable,
+.layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable {
+  border-radius: 10px !important;
+  box-shadow: 0 0 0 .22em #fff, 0 22px 60px rgba(0, 0, 0, .9), 0 0 50px var(--jfx-red-glow);
+}
+.layout-tv .card:focus .cardText-first { color: #fff; }
+.layout-tv .itemsContainer.scrollSlider:has(.card:focus) .card:not(:focus):not(:focus-within) { opacity: .5; }
+
+.emby-button.show-focus:focus,
+.headerButton.show-focus:focus,
+.actionSheetMenuItem.show-focus:focus {
+  background: #fff !important;
+  color: #111 !important;
+  transform: scale(1.06);
+  box-shadow: 0 0 0 .18em var(--jfx-red), 0 10px 40px rgba(0, 0, 0, .7);
+}
+
+.emby-button.emby-tab-button.show-focus:focus {
+  background: transparent !important;
+  color: #fff !important;
+  box-shadow: none;
+  border-bottom: 3px solid var(--jfx-red);
+}
+.emby-tab-button.show-focus:focus .emby-button-foreground { transform: scale(1.12); transition: transform .3s var(--jfx-ease); }
+
+#itemDetailPage .emby-button.show-focus:focus { border-radius: 6px; margin: .3em; }
+
+.layout-tv .sliderMarker { height: 24px !important; }
+.layout-tv .chapterThumbContainer { transform: scale(1.5) !important; top: -72px !important; }
+.layout-tv .listItem:focus, .layout-tv .listItem.show-focus:focus {
+  background: #fff !important; color: #111 !important; transform: scale(1.02);
+}
+
+/* the "Play" label next to the icon on big screens */
+.layout-desktop #itemDetailPage .btnPlay .detailButton-content::after,
+.layout-tv #itemDetailPage .btnPlay .detailButton-content::after {
+  content: "Play";
+  margin-left: .5em;
+  font-weight: 700;
+}
+.layout-desktop #itemDetailPage .btnResume .detailButton-content::after,
+.layout-tv #itemDetailPage .btnResume .detailButton-content::after {
+  content: "Resume";
+  margin-left: .5em;
+  font-weight: 700;
+}

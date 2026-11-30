@@ -1,0 +1,15 @@
+/*
+  ╔══════════════════════════════════════════════╗
+  ║   JOHNON'S STREAMING  —  Jellyfin theme      ║
+  ╚══════════════════════════════════════════════╝
+  Netflix-inspired · animated · phone, desktop and TV.
+  Built on better-jellyfin-ui (Apache-2.0) and abyss-jellyfin (MIT). See NOTICE.
+
+  Use it (in Dashboard → General → Custom CSS code):
+    @import url("https://cdn.jsdelivr.net/gh/YOUR-USER/johnons-streaming@main/theme.css");
+
+  Relative imports below resolve against this file's own URL, so they work from jsDelivr.
+*/
+@import url("./core/base.css");
+@import url("./core/netflix.css");
+@import url("./core/tv-mobile.css");

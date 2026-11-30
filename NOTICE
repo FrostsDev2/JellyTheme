@@ -1,0 +1,29 @@
+Johnon's Streaming
+==================
+
+This project includes and adapts third-party work. Thank you to both authors.
+
+1. better-jellyfin-ui — © 2026 tromoSM — Apache License 2.0
+   https://github.com/tromoSM/better-jellyfin-ui
+   - core/base.css is a copy of theme.css from that project, with the font-face
+     block and header note modified (the licence requires this statement of change).
+   - options/Floating-header.css, Scale-up-animation-on-hover-card.css,
+     Change-color-preference.css, High-contrast-interface.css, Trickplay-support.css,
+     alternative-*.css, iOS-toggle-styling.css, no-liquid-glass-borders.css,
+     Remove-jellyfin-logo-from-header.css are unmodified copies.
+   - Assets/ and images/ are copied from that project.
+   Full licence: LICENSE-better-jellyfin-ui-APACHE-2.0.txt
+
+2. abyss-jellyfin — © 2026 Om Gupta — MIT License
+   https://github.com/AumGupta/abyss-jellyfin
+   - The mobile backdrop fade mask, the TV focus pattern, the "Play" label trick and
+     the heart-pop / section-entrance keyframes in core/netflix.css and
+     core/tv-mobile.css are adapted from that project.
+   Full licence: LICENSE-abyss-jellyfin-MIT.txt
+
+"Netflix" is a trademark of Netflix, Inc. This theme only imitates a general
+visual style (dark UI, red accent, carousel rows). It is not affiliated with or
+endorsed by Netflix, Jellyfin, tromoSM or Om Gupta.
+
+Everything else (core/netflix.css, core/tv-mobile.css except where noted, and the
+new options) is original to this project.

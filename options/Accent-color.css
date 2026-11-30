@@ -1,0 +1,8 @@
+/* Johnon's Streaming — change the accent. Edit the three values, then import AFTER theme.css. */
+:root {
+  --jfx-red:      #e50914;            /* main accent */
+  --jfx-red-deep: #b20710;
+  --jfx-red-glow: rgba(229, 9, 20, .55);
+  --jf-palette-primary-main: var(--jfx-red);
+}
+/* ideas: Disney blue #1f80e0 · Hulu green #1ce783 · Prime cyan #00a8e1 · Crunchyroll orange #f47521 */

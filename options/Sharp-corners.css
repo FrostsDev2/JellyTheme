@@ -1,0 +1,3 @@
+/* Johnon's Streaming — square-cornered posters and buttons. */
+:root { --jfx-radius: 2px; }
+.raised, .btnPlay, .btnResume, .emby-input, .emby-select { border-radius: 2px !important; }

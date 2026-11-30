@@ -1,0 +1,4 @@
+/* Johnon's Streaming — bolder Netflix pop on hover (desktop only). */
+@media (hover: hover) and (pointer: fine) {
+  .itemsContainer.scrollSlider .card:hover { transform: scale(1.28) translateY(-8px) !important; }
+}

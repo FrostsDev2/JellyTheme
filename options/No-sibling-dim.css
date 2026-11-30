@@ -1,0 +1,5 @@
+/* Johnon's Streaming — don't dim neighbouring posters when one is hovered/focused. */
+.itemsContainer.scrollSlider:has(.card:hover) .card:not(:hover),
+.layout-tv .itemsContainer.scrollSlider:has(.card:focus) .card:not(:focus):not(:focus-within) {
+  opacity: 1 !important; filter: none !important;
+}

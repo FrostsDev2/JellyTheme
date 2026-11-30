@@ -1,0 +1,398 @@
+/*
+  Johnon's Streaming — core/netflix.css
+  The Netflix layer. Original work, built to sit on top of core/base.css.
+  Section-entrance and heart-pop animations are adapted from
+  AumGupta/abyss-jellyfin (MIT) — see NOTICE.
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+/* ==========================================================================
+   1. TOKENS — change these and the whole theme follows
+   ========================================================================== */
+:root {
+  --jfx-red:        #e50914;
+  --jfx-red-deep:   #b20710;
+  --jfx-red-glow:   rgba(229, 9, 20, .55);
+  --jfx-bg:         #141414;
+  --jfx-bg-deep:    #0b0b0b;
+  --jfx-surface:    #1f1f1f;
+  --jfx-surface-hi: #2a2a2a;
+  --jfx-text:       #ffffff;
+  --jfx-muted:      #b3b3b3;
+  --jfx-radius:     6px;
+  --jfx-ease:       cubic-bezier(.16, 1, .3, 1);
+  --jfx-ease-snap:  cubic-bezier(.4, 0, .2, 1);
+  --jfx-font:       "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --jfx-display:    "Bebas Neue", "Inter", Impact, sans-serif;
+
+  /* re-point the base theme's pink/maroon accents to Netflix tones */
+  --card-indicate-bg:           rgba(229, 9, 20, .55);
+  --card-indicate-liquid-glass: rgba(229, 9, 20, .35);
+  --card-indicate-shadow:       rgba(229, 9, 20, .35);
+  --card-indicate-icon-fill:    #ffffff;
+  --background-glow-color:      #1a0204;
+  --backdrop-bg-color:          rgba(20, 20, 20, .55);
+  --jf-palette-primary-main:    #e50914;
+}
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+html, body {
+  background: var(--jfx-bg) !important;
+  color: var(--jfx-text);
+  font-family: var(--jfx-font) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.backgroundContainer,
+.backgroundContainer:not(.withBackdrop) {
+  background:
+    radial-gradient(90vmax 50vmax at 50% -10%, var(--background-glow-color), transparent 70%),
+    var(--jfx-bg) !important;
+}
+
+::selection { background: var(--jfx-red); color: #fff; }
+
+* { scrollbar-width: thin; scrollbar-color: #4a4a4a transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #4a4a4a; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--jfx-red); }
+
+a { color: inherit; }
+.button-link, .emby-button.button-link { color: var(--jfx-muted); }
+.button-link:hover { color: #fff; }
+
+/* ==========================================================================
+   3. HEADER — transparent gradient that solidifies on scroll-less pages
+   ========================================================================== */
+.skinHeader,
+.skinHeader-withBackground {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .55) 55%, transparent 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+/* floating-header option keeps its pill; otherwise stay edge-to-edge */
+.pageTitleWithLogo, .pageTitleWithDefaultLogo {
+  filter: hue-rotate(155deg) saturate(3.2) brightness(1.05)
+          drop-shadow(0 0 12px var(--jfx-red-glow));
+  transition: transform .4s var(--jfx-ease), filter .4s;
+}
+.pageTitleWithLogo:hover { transform: scale(1.06); }
+
+.emby-tab-button {
+  color: var(--jfx-muted) !important;
+  font-weight: 500 !important;
+  font-size: .95rem;
+  letter-spacing: .01em;
+  transition: color .25s var(--jfx-ease-snap);
+}
+.emby-tab-button:hover { color: #fff !important; }
+.emby-tab-button-active { color: #fff !important; font-weight: 700 !important; }
+.emby-button-foreground::before { background-color: var(--jfx-red) !important; height: 3px; }
+
+.headerButton, .headerUserButtonRound { transition: transform .25s var(--jfx-ease), color .2s; }
+.headerButton:hover { transform: scale(1.12); color: #fff; }
+
+/* ==========================================================================
+   4. DRAWER
+   ========================================================================== */
+.mainDrawer, .drawer-open {
+  background: rgba(10, 10, 10, .92) !important;
+  border-right: 1px solid #222;
+}
+.navMenuOption { border-radius: 0 var(--jfx-radius) var(--jfx-radius) 0; color: var(--jfx-muted); }
+.navMenuOption:hover { background: var(--jfx-surface) !important; color: #fff; }
+.navMenuOption-selected {
+  background: linear-gradient(90deg, rgba(229, 9, 20, .22), transparent) !important;
+  color: #fff !important;
+  box-shadow: inset 4px 0 0 var(--jfx-red);
+}
+
+/* ==========================================================================
+   5. TYPOGRAPHY
+   ========================================================================== */
+.sectionTitle, .sectionTitle-cards, .sectionTitleTextButton {
+  font-family: var(--jfx-font) !important;
+  font-weight: 700 !important;
+  font-size: clamp(1.05rem, 1.4vw, 1.45rem) !important;
+  letter-spacing: .005em;
+  color: #e5e5e5;
+  transition: color .25s;
+}
+.sectionTitleContainer:hover .sectionTitle { color: #fff; }
+
+/* "Explore All >" chevron that slides in, like the real thing */
+.sectionTitleTextButton .material-icons { transition: transform .35s var(--jfx-ease), opacity .3s; opacity: .5; }
+.sectionTitleTextButton:hover .material-icons { transform: translateX(6px); opacity: 1; }
+
+#itemDetailPage .itemName, .detailPagePrimaryContainer .itemName.infoText,
+#itemDetailPage h1, .parentNameLast {
+  font-family: var(--jfx-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: .02em;
+  font-size: clamp(2.4rem, 5.5vw, 5rem) !important;
+  line-height: .95;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, .7);
+}
+
+.secondaryText, .cardText-secondary, .mediaInfoItem, .itemMiscInfo, .itemMiscInfo-primary {
+  color: var(--jfx-muted) !important;
+}
+.mediaInfoCriticRating, .starRatingContainer { color: #46d369 !important; font-weight: 700; }
+.mediaInfoOfficialRating {
+  border: 1px solid #777 !important; border-radius: 3px; padding: 0 .45em; color: #ddd !important;
+}
+
+/* ==========================================================================
+   6. ROWS — smooth horizontal carousels
+   ========================================================================== */
+.verticalSection { overflow: visible; }
+.emby-scroller, .itemsContainer.scrollSlider {
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+}
+.itemsContainer.scrollSlider { padding-block: 1.1rem 1.6rem; }   /* room for the hover pop */
+.emby-scroller { scrollbar-width: none; }
+.emby-scroller::-webkit-scrollbar { display: none; }
+
+.emby-scrollbuttons { opacity: 0; transition: opacity .3s; }
+.verticalSection:hover .emby-scrollbuttons { opacity: 1; }
+.emby-scrollbuttons .paper-icon-button-light {
+  background: rgba(20, 20, 20, .75) !important;
+  color: #fff !important;
+  border-radius: var(--jfx-radius) !important;
+  transition: transform .25s var(--jfx-ease), background .2s;
+}
+.emby-scrollbuttons .paper-icon-button-light:hover { background: var(--jfx-red) !important; transform: scale(1.12); }
+
+/* ==========================================================================
+   7. CARDS — the Netflix hover
+   ========================================================================== */
+.card { transition: transform .45s var(--jfx-ease), z-index 0s .45s; }
+.cardBox { border-radius: var(--jfx-radius); }
+.cardContent, .cardImageContainer, .cardImage, .cardOverlayContainer, .cardScalable {
+  border-radius: var(--jfx-radius) !important;
+}
+.cardBox:not(.visualCardBox) .cardPadder { background-color: var(--jfx-surface); border-radius: var(--jfx-radius) !important; }
+
+.cardImageContainer {
+  transition: box-shadow .4s var(--jfx-ease), filter .4s;
+  background-color: var(--jfx-surface);
+}
+
+.cardText { color: #d2d2d2; font-size: .85rem; }
+.cardText-first { color: #fff; font-weight: 600; }
+
+@media (hover: hover) and (pointer: fine) {
+  .itemsContainer.scrollSlider .card:hover {
+    transform: scale(1.14) translateY(-4px);
+    z-index: 20;
+    transition: transform .45s var(--jfx-ease) .12s, z-index 0s;   /* tiny delay = intent, not accident */
+  }
+  .itemsContainer.scrollSlider .card:first-child:hover { transform-origin: left center; }
+  .itemsContainer.scrollSlider .card:last-child:hover  { transform-origin: right center; }
+
+  .card:hover .cardImageContainer {
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .12);
+    filter: brightness(1.08) saturate(1.08);
+  }
+
+  /* dim siblings so the hovered title owns the row */
+  .itemsContainer.scrollSlider:has(.card:hover) .card:not(:hover) { opacity: .55; filter: blur(.4px); }
+  .itemsContainer.scrollSlider .card { transition: transform .45s var(--jfx-ease), opacity .4s, filter .4s; }
+
+  .card:hover .cardOverlayContainer > .cardOverlayFab-primary { scale: 1; }
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary {
+  background-color: rgba(255, 255, 255, .92) !important;
+  color: #000 !important;
+  border: 0;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .6);
+}
+.cardOverlayContainer > .cardOverlayFab-primary:hover { background-color: var(--jfx-red) !important; color: #fff !important; }
+
+.countIndicator, .playedIndicator {
+  background: var(--jfx-red) !important; color: #fff !important; font-weight: 700;
+  box-shadow: 0 2px 10px var(--jfx-red-glow);
+}
+.unplayedIndicator { background: var(--jfx-red) !important; }
+
+/* Netflix's red progress bar */
+.itemProgressBar { background: rgba(255, 255, 255, .22) !important; height: 4px !important; border-radius: 0 0 var(--jfx-radius) var(--jfx-radius); overflow: hidden; }
+.itemProgressBarForeground { background: var(--jfx-red) !important; box-shadow: 0 0 8px var(--jfx-red-glow); }
+
+/* "Continue Watching" gets a subtle live pulse on the bar head */
+@keyframes jfx-pulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+.resumable .itemProgressBarForeground { animation: jfx-pulse 2.4s ease-in-out infinite; }
+
+/* ==========================================================================
+   8. BUTTONS — Play is white, More Info is grey. Always.
+   ========================================================================== */
+.emby-button { transition: transform .25s var(--jfx-ease), background .2s, box-shadow .25s, color .2s; }
+
+.raised, .emby-button.raised, .button-flat.raised {
+  background: rgba(109, 109, 110, .7) !important;
+  color: #fff !important;
+  border-radius: 4px !important;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+.raised:hover { background: rgba(109, 109, 110, .45) !important; }
+
+.btnPlay, .btnResume, .button-accent, .btnPlaystate.raised {
+  background: #fff !important;
+  color: #000 !important;
+  font-weight: 700 !important;
+  padding: .55em 1.6em !important;
+  border-radius: 4px !important;
+}
+.btnPlay:hover, .btnResume:hover { background: rgba(255, 255, 255, .78) !important; transform: scale(1.04); }
+.btnPlay .material-icons, .btnResume .material-icons { color: #000; }
+
+.button-submit, .raised.button-submit {
+  background: var(--jfx-red) !important; color: #fff !important; border-radius: 4px !important;
+  box-shadow: 0 6px 24px var(--jfx-red-glow);
+}
+.button-submit:hover { background: #f6121d !important; transform: translateY(-1px); }
+
+.paper-icon-button-light { transition: transform .25s var(--jfx-ease), background .2s; }
+.paper-icon-button-light:hover:not(:disabled) { transform: scale(1.15); }
+
+/* circular detail-page action buttons (watched / favourite / more) */
+.detailButton, .mainDetailButtons .paper-icon-button-light {
+  border: 2px solid rgba(255, 255, 255, .45);
+  border-radius: 50% !important;
+  background: rgba(20, 20, 20, .55);
+}
+.detailButton:hover, .mainDetailButtons .paper-icon-button-light:hover { border-color: #fff; background: rgba(42, 42, 42, .9); }
+
+/* ==========================================================================
+   9. DETAIL PAGE — cinematic hero
+   ========================================================================== */
+.backdropContainer { opacity: 1; }
+.backdropImage { transform: scale(1.04); animation: jfx-kenburns 28s ease-in-out infinite alternate; }
+@keyframes jfx-kenburns { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); } }
+
+.layout-desktop .backdropContainer::after,
+.layout-tv .backdropContainer::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(20, 20, 20, .96) 0%, rgba(20, 20, 20, .55) 38%, transparent 70%),
+    linear-gradient(0deg, var(--jfx-bg) 2%, transparent 45%);
+}
+
+.detailPagePrimaryContainer, .detailRibbon, .detailPageWrapperContainer { background: transparent !important; }
+
+.detailImageContainer .cardImageContainer { box-shadow: 0 25px 70px rgba(0, 0, 0, .85); border-radius: 8px !important; }
+
+.detailSectionHeader { font-weight: 700; font-size: 1.3rem; color: #fff; }
+
+.listItem { border-radius: var(--jfx-radius); transition: background .25s var(--jfx-ease-snap), transform .3s var(--jfx-ease); }
+.listItem:hover { background: var(--jfx-surface); }
+.listItem-border { border-color: #2c2c2c !important; }
+
+/* episode rows nudge toward you */
+#itemDetailPage .listItem:hover .listItemImage { transform: scale(1.04); }
+.listItemImage { transition: transform .45s var(--jfx-ease); border-radius: var(--jfx-radius); }
+
+/* cast & crew */
+.personCard .cardImageContainer { border-radius: 50% !important; }
+
+/* ==========================================================================
+   10. INPUTS, DIALOGS, MENUS, LOGIN
+   ========================================================================== */
+.emby-input, .emby-textarea, .emby-select, .searchfields-txtSearch {
+  background: #333 !important; color: #fff !important;
+  border: 1px solid transparent !important; border-radius: 4px !important;
+  transition: border-color .2s, background .2s;
+}
+.emby-input:focus, .emby-textarea:focus, .emby-select:focus, .searchfields-txtSearch:focus {
+  background: #3d3d3d !important; border-color: #fff !important; box-shadow: none; outline: none;
+}
+.inputLabelFocused, .selectLabelFocused, .textareaLabelFocused { color: #fff !important; }
+
+.dialog, .actionSheetContent, .formDialogContent, .MuiPopover-paper {
+  background: rgba(20, 20, 20, .94) !important;
+  border: 1px solid #2c2c2c;
+  border-radius: 10px !important;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .85);
+}
+.dialogBackdrop, .dialogBackdropOpened { background: rgba(0, 0, 0, .78) !important; }
+.actionSheetMenuItem { transition: background .2s; }
+.actionSheetMenuItem:hover { background: var(--jfx-surface-hi) !important; }
+
+/* checkboxes / switches in Netflix red */
+.emby-checkbox:checked + span + .checkboxOutline { background-color: var(--jfx-red) !important; border-color: var(--jfx-red) !important; }
+.mdl-switch.is-checked .mdl-switch__thumb { background: var(--jfx-red) !important; }
+.mdl-switch.is-checked .mdl-switch__track { background: rgba(229, 9, 20, .45) !important; }
+
+/* Login: the dark-card-on-hero look */
+.standalonePage { background: radial-gradient(70vmax 50vmax at 50% 0%, #2a0407, var(--jfx-bg-deep)) !important; }
+.manualLoginForm, .standalonePage .padded-left.padded-right {
+  background: rgba(0, 0, 0, .72);
+  border-radius: 10px;
+  padding: 2.2rem 2rem;
+  animation: jfx-fade-up .7s var(--jfx-ease) both;
+}
+.manualLoginForm h1 { font-family: var(--jfx-display); font-weight: 400; font-size: 2.6rem; letter-spacing: .03em; }
+
+/* ==========================================================================
+   11. VIDEO PLAYER
+   ========================================================================== */
+.videoOsdBottom { background: linear-gradient(0deg, rgba(0, 0, 0, .92), transparent) !important; }
+.mdl-slider-background-lower, .osdPositionSlider .mdl-slider-background-lower { background: var(--jfx-red) !important; }
+.mdl-slider::-webkit-slider-thumb { background: var(--jfx-red) !important; box-shadow: 0 0 0 4px rgba(229, 9, 20, .3); transition: transform .2s; }
+.mdl-slider:hover::-webkit-slider-thumb { transform: scale(1.35); }
+.upNextContainer { border-radius: 10px; background: rgba(20, 20, 20, .92) !important; }
+
+/* ==========================================================================
+   12. ENTRANCE ANIMATIONS — one orchestrated reveal per page
+   ========================================================================== */
+@keyframes jfx-fade-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes jfx-card-in { from { opacity: 0; transform: translateX(26px) scale(.96); } to { opacity: 1; transform: none; } }
+
+.verticalSection { animation: jfx-fade-up .8s var(--jfx-ease) both; }
+.verticalSection:nth-child(2) { animation-delay: .08s; }
+.verticalSection:nth-child(3) { animation-delay: .16s; }
+.verticalSection:nth-child(4) { animation-delay: .24s; }
+.verticalSection:nth-child(5) { animation-delay: .32s; }
+.verticalSection:nth-child(n+6) { animation-delay: .4s; }
+
+/* first few posters in every row slide in like a deal of cards */
+.itemsContainer.scrollSlider .card:nth-child(-n+8) { animation: jfx-card-in .7s var(--jfx-ease) both; }
+.itemsContainer.scrollSlider .card:nth-child(2) { animation-delay: .05s; }
+.itemsContainer.scrollSlider .card:nth-child(3) { animation-delay: .10s; }
+.itemsContainer.scrollSlider .card:nth-child(4) { animation-delay: .15s; }
+.itemsContainer.scrollSlider .card:nth-child(5) { animation-delay: .20s; }
+.itemsContainer.scrollSlider .card:nth-child(6) { animation-delay: .25s; }
+.itemsContainer.scrollSlider .card:nth-child(7) { animation-delay: .30s; }
+.itemsContainer.scrollSlider .card:nth-child(8) { animation-delay: .35s; }
+
+/* favourite heart pop (adapted from abyss-jellyfin, MIT) */
+@keyframes jfx-heart-pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 70% { transform: scale(.95); } 100% { transform: scale(1); } }
+@keyframes jfx-heart-glow { 0% { filter: drop-shadow(0 0 0 transparent); } 40% { filter: drop-shadow(0 0 10px var(--jfx-red-glow)); } 100% { filter: drop-shadow(0 0 0 transparent); } }
+.ratingbutton-withrating .material-icons.favorite {
+  color: var(--jfx-red);
+  animation: jfx-heart-pop .5s cubic-bezier(.34, 1.56, .64, 1), jfx-heart-glow .6s ease-out;
+}
+
+/* ==========================================================================
+   13. ACCESSIBILITY
+   ========================================================================== */
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
